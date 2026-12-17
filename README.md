@@ -1,139 +1,103 @@
-# 🚀 Portfólio — Gabriel Leandro
+# Portfólio — Gabriel Leandro
 
-Bem-vindo ao repositório do meu **portfólio pessoal**, desenvolvido com foco em **performance, design moderno e boas práticas de Front-end**.
+Portfólio pessoal de Gabriel Leandro, desenvolvedor front-end e analista de sistemas. Reúne cinco projetos no ar, uma leitura interativa das ferramentas usadas neles, o processo de trabalho e os canais de contato.
 
-Este projeto foi pensado para apresentar quem eu sou, minhas habilidades e projetos de forma clara, elegante e profissional.
+🔗 https://portifolio-next-js-five.vercel.app/
 
----
+## Conceito
 
-## ✨ Preview
+A página funciona como uma sala escura: capa em carvão com tipografia grande (Imbue), projetos como peças iluminadas, uma pausa clara na seção de ferramentas e um fechamento com o nome em destaque no rodapé.
 
-> Portfólio moderno com Dark/Light mode, animações on-scroll e layout responsivo.
+- **Capa** — apresentação, retrato, fatos e ação principal.
+- **Trabalho** — cinco projetos com composições alternadas, capturas reais, tipo, stack e links.
+- **Ferramentas** — ao passar o mouse, focar ou tocar em uma tecnologia, a placa troca pelo primeiro projeto publicado que a utiliza.
+- **Processo** — interface, estado, banco e deploy.
+- **Contato** — formulário que abre o e-mail com a mensagem pronta, além de e-mail com cópia em um clique e links diretos.
 
-🔗 Acesse o projeto: https://portifolio-next-js-five.vercel.app/*
+## Tecnologias
 
----
+- Next.js 16 (App Router) e React 19
+- TypeScript
+- Tailwind CSS 4
+- Motion (`motion/react`) para animações
+- next-themes (tema claro/escuro)
+- Headless UI (diálogo do menu mobile)
+- Lucide React (ícones)
+- Fontes locais: Imbue e Albert Sans
 
-## 🧠 Conceito
+## Movimento e acessibilidade
 
-O portfólio foi construído com os seguintes princípios:
+- Entrada da capa em CSS (roda antes da hidratação); o restante usa Motion: revelações por máscara, parallax preso ao scroll, indicador ativo com `layoutId`, troca de placa por máscara, menu mobile com stagger e wordmark do rodapé subindo com o scroll.
+- `MotionConfig reducedMotion="user"` e regras de `prefers-reduced-motion`: com movimento reduzido, o conteúdo aparece sem deslocamento e o rodapé fica estático.
+- Animações restritas a `transform`, `opacity` e `clip-path`; nenhum estado depende de JS para existir (o fallback `<noscript>` mantém tudo visível).
+- Navegação por teclado, foco visível, link "Pular para o conteúdo" e rótulos acessíveis nos controles.
 
-* **Minimalismo**
-* **Experiência do usuário (UX)**
-* **Animações sutis e performáticas**
-* **Código organizado e escalável**
+## Estrutura
 
----
-
-## 🛠️ Tecnologias Utilizadas
-
-* **Next.js (App Router)**
-* **React**
-* **TypeScript**
-* **Tailwind CSS**
-* **next-themes** (Dark / Light Mode)
-* **Intersection Observer API** (animações on-scroll)
-* **Lucide React** (ícones)
-
----
-
-## 🎨 Funcionalidades
-
-* 🌗 **Dark / Light Mode** com persistência
-* 🎬 **Animações de FadeIn on-scroll**
-* ⌨️ **Efeito Typewriter** no cargo
-* 🧭 **Scroll suave entre seções**
-* 📱 **Layout totalmente responsivo**
-* 🧩 **Componentes reutilizáveis**
-* 🖼️ **Imagem de perfil otimizada com next/image**
-
----
-
-## 📂 Estrutura do Projeto
-
-```bash
+```text
 src/
 ├─ app/
 │  ├─ layout.tsx
 │  ├─ page.tsx
-│  ├─ globals.css
-│  └─ favicon.ico
-│
+│  └─ globals.css
 ├─ components/
-│  ├─ ui/
-│  │  ├─ FadeIn.tsx
-│  │  ├─ Typewriter.tsx
-│  │  └─ ThemeToggle.tsx
-│  │
+│  ├─ layout/
+│  │  ├─ CoverNav.tsx
+│  │  ├─ DockBar.tsx
+│  │  └─ MobileMenu.tsx
+│  ├─ providers/
+│  │  ├─ motion-provider.tsx
+│  │  └─ theme-provider.tsx
 │  ├─ sections/
 │  │  ├─ Hero.tsx
-│  │  ├─ About.tsx
-│  │  ├─ Stacks.tsx
-│  │  ├─ Projects.tsx
+│  │  ├─ Work.tsx
+│  │  ├─ ProjectCase.tsx
+│  │  ├─ Tools.tsx
+│  │  ├─ Process.tsx
 │  │  ├─ Contact.tsx
 │  │  └─ Footer.tsx
-│  │
-│  ├─ providers/
-│  │  └─ theme-provider.tsx
-│  | 
-|  └─ cards/
-│     ├─ InfoCard.tsx
-│     ├─ ProjectCard.tsx
-│     └─ TechCard.tsx
-|
-├─ assets/
-│  └─ images/
-│     └─ profile.jpg
-│
-└─ data/
-   └─ projects.ts
+│  └─ ui/
+│     ├─ ActionLink.tsx
+│     ├─ MaskWords.tsx
+│     ├─ Reveal.tsx
+│     └─ ThemeButton.tsx
+├─ data/
+│  ├─ nav.ts
+│  └─ projects.ts
+├─ fonts/
+└─ lib/
+   └─ motion.ts
 ```
 
----
-
-## 🚀 Como rodar o projeto localmente
+## Como rodar
 
 ```bash
-# Clone o repositório
-git clone https://github.com/GabrielLeandroSilva/Portifolio-Next.js.git
-
-# Acesse a pasta
-cd seu-portfolio
-
-# Instale as dependências
 npm install
-
-# Rode o projeto
 npm run dev
 ```
 
-Acesse em: **[http://localhost:3000](http://localhost:3000)**
+Acesse http://localhost:3000.
 
----
+```bash
+npm run lint    # ESLint
+npm run build   # build de produção
+npm run start   # servir o build
+```
 
-## 📈 Próximos passos
+## Editando projetos
 
-* [v] Adicionar projetos reais
-* [v] SEO
-* [v] Testes de performance (Lighthouse)
-* [v] Deploy na Vercel
-* [v] Formulário de contato funcional
+Os projetos ficam em `src/data/projects.ts`. Cada item aceita:
 
----
+- `title`, `description`, `tags`, `url`, `repo`, `screenshot`, `focus`
+- `kind` (tipo), `status`, `layout` (`wide`, `split-right`, `split-right-tall`, `split-left`) e `ratio` (`16/10`, `4/3`, `3/2`, `16/9`, `4/5`)
+- `urlLabel` (texto do link principal, padrão "Abrir")
+- `year` e `role` (opcionais; aparecem na ficha quando preenchidos)
 
-## 📬 Contato
+As capturas ficam em `public/work/` e o retrato em `public/profile.webp`.
 
-* **GitHub:** [https://github.com/GabrielLeandroSilva](https://github.com/GabrielLeandroSilva)
-* **LinkedIn:** [https://linkedin.com/in/gleandro0795](https://linkedin.com/in/gleandro0795)
-* **Email:** [gleandro0795@gmail.com](mailto:gleandro0795@gmail.com)
-* **WhatsApp:** [https://wa.me/5515991842194](https://wa.me/5515991842194)
+## Contato
 
----
-
-## 📝 Licença
-
-Este projeto é de uso pessoal. Fique à vontade para se inspirar, mas não copie integralmente.
-
----
-
-Desenvolvido com ☕ e atenção aos detalhes por **Gabriel Leandro** 💻✨
+- GitHub: https://github.com/GabrielLeandroSilva
+- LinkedIn: https://www.linkedin.com/in/gleandro0795/
+- E-mail: gleandro0795@gmail.com
+- WhatsApp: https://wa.me/5515991842194

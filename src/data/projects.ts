@@ -1,12 +1,26 @@
+export type ProjectLayout =
+    | "wide"
+    | "split-right"
+    | "split-right-tall"
+    | "split-left"
+
 export type Project = {
     id: number
     title: string
     description: string
     tags: string[]
     url?: string
+    urlLabel?: string
     repo?: string
     screenshot: string
     focus?: string
+    kind: string
+    status: string
+    layout: ProjectLayout
+    ratio: "16/10" | "4/5" | "4/3" | "3/2" | "16/9"
+    /** Add once confirmed: year and role. Rendered when present. */
+    year?: string
+    role?: string
 }
 
 export const projects: Project[] = [
@@ -19,6 +33,10 @@ export const projects: Project[] = [
         url: "https://nicolifurtado.adv.br",
         screenshot: "/work/nicoli.webp",
         focus: "76% 50%",
+        kind: "Landing page",
+        status: "No ar",
+        layout: "wide",
+        ratio: "16/10",
     },
     {
         id: 2,
@@ -28,7 +46,11 @@ export const projects: Project[] = [
         tags: ["TypeScript", "React", "Next.js", "Chat"],
         url: "https://resume-ai-seven-flame.vercel.app/",
         screenshot: "/work/resumeai.webp",
-        focus: "30% 45%",
+        focus: "50% 50%",
+        kind: "Ferramenta de IA",
+        status: "No ar",
+        layout: "split-right-tall",
+        ratio: "4/3",
     },
     {
         id: 3,
@@ -39,6 +61,10 @@ export const projects: Project[] = [
         url: "https://anota-sim.vercel.app/",
         screenshot: "/work/anotasim.webp",
         focus: "50% 30%",
+        kind: "PWA de tarefas",
+        status: "No ar",
+        layout: "split-left",
+        ratio: "3/2",
     },
     {
         id: 4,
@@ -49,26 +75,26 @@ export const projects: Project[] = [
         url: "https://consulta-sim.vercel.app/",
         screenshot: "/work/consultasim.webp",
         focus: "50% 50%",
+        kind: "PWA financeiro",
+        status: "No ar",
+        layout: "split-right",
+        ratio: "16/10",
     },
     {
         id: 5,
-        title: "Este portfólio",
-        description:
-            "O site que você está lendo: tipografia própria, dois temas e nenhum componente de catálogo.",
-        tags: ["Next.js", "React", "Tailwind CSS", "TypeScript"],
-        screenshot: "/work/portfolio.webp",
-        focus: "50% 50%",
-    },
-    {
-        id: 6,
         title: "DevMock",
         description:
             "Contrato de API e mock local no VS Code: schema, dados realistas, cenários de erro e tipos TypeScript.",
         tags: ["TypeScript", "VS Code", "Node.js", "OpenAPI"],
         url: "https://marketplace.visualstudio.com/items?itemName=devmock.devmock-vscode",
+        urlLabel: "Marketplace",
         repo: "https://github.com/GabrielLeandroSilva/Devmock",
         screenshot: "/work/devmock.webp",
         focus: "50% 50%",
+        kind: "Extensão VS Code",
+        status: "Marketplace",
+        layout: "wide",
+        ratio: "16/9",
     },
 ]
 

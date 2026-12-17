@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import { MotionProvider } from "@/src/components/providers/motion-provider";
 import { ThemeProviders } from "@/src/components/providers/theme-provider";
 
 const imbue = localFont({
@@ -20,14 +21,14 @@ const albert = localFont({
 export const metadata: Metadata = {
     title: "Gabriel Leandro, front-end e sistemas",
   description:
-    "Portfólio de Gabriel Leandro, desenvolvedor front-end e analista de sistemas. Seis projetos, com interface, código e links no ar.",
+    "Portfólio de Gabriel Leandro, desenvolvedor front-end e analista de sistemas. Cinco projetos, com interface, código e links no ar.",
   icons: {
     icon: "/favicon.ico",
   },
   openGraph: {
   title: "Gabriel Leandro, front-end e sistemas",
     description:
-      "Seis projetos, de um escritório de advocacia a ferramentas de desenvolvimento.",
+      "Cinco projetos, de um escritório de advocacia a uma extensão para VS Code.",
     locale: "pt_BR",
     type: "website",
   },
@@ -52,7 +53,12 @@ export default function RootLayout({
       className={`${imbue.variable} ${albert.variable}`}
     >
       <body className="bg-bg text-ink antialiased">
-        <ThemeProviders>{children}</ThemeProviders>
+        <noscript>
+          <style>{`[data-motion]{opacity:1!important;transform:none!important;clip-path:none!important}`}</style>
+        </noscript>
+        <ThemeProviders>
+          <MotionProvider>{children}</MotionProvider>
+        </ThemeProviders>
       </body>
     </html>
   );
